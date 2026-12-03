@@ -1,4 +1,3 @@
-"""ЛР № 4. Запуск: python lab4.py (нужны numpy и matplotlib)."""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -20,7 +19,6 @@ TOURISTS = [13062, 14019, 14583, 15590, 20135, 20534, 25292, 28074,
 
 
 def regression(x, y):
-    """МНК для прямой a + bx и описательные характеристики таблицы."""
     x, y = np.asarray(x), np.asarray(y)
     dx, dy = x - x.mean(), y - y.mean()
     covariance = np.mean(dx * dy)
@@ -58,7 +56,6 @@ def main():
     income40 = ai + bi * 40
     cost70 = (70 - ai) / bi
 
-    # Начало отсчёта в 2011 году делает свободный член интерпретируемым.
     t = YEARS - 2011
     at, bt, _, _, _, _, trend_r2 = regression(t, TOURISTS)
     prediction = at + bt * (2022 - 2011)
